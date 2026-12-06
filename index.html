@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projekt edukimi fizik: ushtrimet aerobike, përfitimet, ushqimi, hidratimi, muzika dhe motivimi.">
+  <title>Ushtrimet Aerobike | Edukim Fizik</title>
+  <style>
+    :root {
+      --ink: #172554;
+      --muted: #526078;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --mint: #dffaf3;
+      --paper: #f6f9ff;
+      --white: #fff;
+      --line: #e4eaf5;
+      --shadow: 0 18px 50px rgba(30, 64, 175, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink); background: var(--paper); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .nav {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { max-width: 1160px; margin: auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { font-weight: 900; letter-spacing: -.5px; display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: white; background: linear-gradient(135deg,var(--blue),var(--cyan)); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: .9rem; color: var(--muted); font-weight: 650; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-btn { display: none; border: 0; background: #edf4ff; color: var(--ink); border-radius: 10px; padding: 9px 12px; font-size: 1.1rem; }
+    .hero {
+      overflow: hidden; position: relative; color: white;
+      background: radial-gradient(circle at 82% 20%, rgba(34,211,238,.45), transparent 28%),
+                  radial-gradient(circle at 10% 90%, rgba(129,140,248,.35), transparent 30%),
+                  linear-gradient(125deg,#172554 0%,#1d4ed8 58%,#0891b2 100%);
+    }
+    .hero-inner { max-width: 1160px; margin: auto; padding: 88px 22px 94px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 44px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12); border-radius: 999px; padding: 7px 13px; font-size: .83rem; font-weight: 700; }
+    h1 { font-size: clamp(2.7rem,6vw,5rem); line-height: 1.02; letter-spacing: -2.5px; margin: 22px 0; max-width: 750px; }
+    .hero p { max-width: 650px; color: #e0edff; font-size: 1.1rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 800; border: 1px solid transparent; transition: .2s; cursor: pointer; }
+    .btn-light { background: white; color: #1d4ed8; }
+    .btn-outline { border-color: rgba(255,255,255,.45); color: white; background: transparent; }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-art { min-height: 310px; display: grid; place-items: center; }
+    .orbit { width: min(330px,80vw); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; display: grid; place-items: center; position: relative; background: rgba(255,255,255,.07); box-shadow: inset 0 0 60px rgba(255,255,255,.08); }
+    .orbit:before,.orbit:after { content:""; position:absolute; border:1px dashed rgba(255,255,255,.35); border-radius:50%; inset: 26px; }
+    .orbit:after { inset: 58px; }
+    .pulse { width: 130px; height: 130px; display:grid; place-items:center; border-radius: 36px; background: linear-gradient(135deg,#67e8f9,#a7f3d0); color:#164e63; font-size:4rem; transform: rotate(-8deg); box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+    .float { position:absolute; background:white; color:var(--ink); padding:10px 14px; border-radius:14px; box-shadow:var(--shadow); font-weight:800; font-size:.9rem; }
+    .float.one { top: 24px; right: -5px; } .float.two { bottom: 28px; left: -12px; }
+    .container { max-width: 1160px; margin: auto; padding: 74px 22px; }
+    .section-head { max-width: 760px; margin-bottom: 32px; }
+    .kicker { color: var(--blue); text-transform: uppercase; letter-spacing: 1.7px; font-size: .75rem; font-weight: 900; }
+    h2 { font-size: clamp(2rem,4vw,3rem); line-height: 1.12; letter-spacing: -1.2px; margin: 9px 0 12px; }
+    .section-head p,.muted { color: var(--muted); }
+    .intro-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
+    .panel,.card { background: white; border:1px solid var(--line); border-radius:22px; padding:25px; box-shadow:var(--shadow); }
+    .panel h3,.card h3 { margin: 0 0 10px; font-size:1.18rem; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .pill { background:#eef5ff; color:#1d4ed8; padding:7px 11px; border-radius:999px; font-size:.83rem; font-weight:750; }
+    .stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .stat { background:linear-gradient(145deg,#eff6ff,#ecfeff); border-radius:17px; padding:19px; }
+    .stat strong { display:block; font-size:1.5rem; color:#1d4ed8; }
+    .stat span { color:var(--muted); font-size:.87rem; }
+    .cards { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+    .card { box-shadow:none; transition:.2s; }
+    .card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .icon { width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#eaf3ff;font-size:1.45rem;margin-bottom:14px; }
+    .card p { color:var(--muted); margin:0; }
+    .card ul { color:var(--muted); padding-left:20px; margin-bottom:0; }
+    .wide-card { grid-column:1/-1; }
+    .note { border-left:4px solid var(--cyan); background:#ecfeff; padding:15px 18px; border-radius:0 13px 13px 0; color:#164e63; margin-top:18px; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .soft-blue { background:linear-gradient(145deg,#eff6ff,#fff); }
+    .soft-mint { background:linear-gradient(145deg,#ecfdf5,#fff); }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; counter-reset:step; }
+    .step { background:white; border:1px solid var(--line); border-radius:18px; padding:20px; }
+    .step:before { counter-increment:step; content:"0" counter(step); display:inline-grid;place-items:center; width:34px;height:34px;border-radius:11px;background:#dbeafe;color:#1d4ed8;font-weight:900;margin-bottom:12px; }
+    .bpm { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+    .bpm-box { border-radius:17px; padding:18px; background:#f1f5ff; }
+    .bpm-box strong { display:block; font-size:1.7rem; color:#1d4ed8; }
+    .team { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .member { background:white; border:1px solid var(--line); border-radius:16px; padding:17px; }
+    .member strong { display:block; } .member span { color:var(--muted); font-size:.87rem; }
+    .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .fact { background:#172554; color:white; padding:22px; border-radius:18px; }
+    .fact p { color:#dbeafe; margin-bottom:0; }
+    .quiz { background:linear-gradient(135deg,#172554,#1d4ed8); color:white; border-radius:24px; padding:28px; }
+    .quiz p { color:#dbeafe; }
+    .quiz-options { display:grid; gap:9px; margin:17px 0; }
+    .quiz-options button { text-align:left; border:1px solid rgba(255,255,255,.25); color:white; background:rgba(255,255,255,.1); padding:12px 14px; border-radius:12px; cursor:pointer; font:inherit; }
+    .quiz-options button:hover { background:rgba(255,255,255,.2); }
+    #quiz-result { min-height:28px; font-weight:800; }
+    footer { background:#101d43; color:#dbeafe; padding:34px 22px; text-align:center; }
+    footer strong { color:white; }
+    .top { position:fixed; right:18px; bottom:18px; width:44px;height:44px;border-radius:14px;background:var(--blue);color:white;display:grid;place-items:center;box-shadow:var(--shadow);font-size:1.2rem; }
+
+    .hero-photo-wrap{position:relative;width:min(440px,100%);margin:auto;transform:rotate(2deg)}
+    .hero-photo{width:100%;height:340px;object-fit:cover;border-radius:30px;border:7px solid rgba(255,255,255,.22);box-shadow:0 28px 70px rgba(0,0,0,.3)}
+    .photo-tag{position:absolute;top:20px;left:-18px;background:#a5f3fc;color:#164e63;padding:11px 16px;border-radius:14px;font-weight:900;box-shadow:0 12px 30px #0f172a44;transform:rotate(-4deg)}
+    .photo-stat{position:absolute;right:-15px;bottom:20px;display:flex;gap:11px;align-items:center;background:white;color:#172554;padding:13px 17px;border-radius:16px;box-shadow:0 12px 30px #0f172a44;transform:rotate(-3deg)}
+    .photo-stat>span{font-size:1.7rem;color:#2563eb}.photo-stat strong,.photo-stat small{display:block}.photo-stat small{color:#64748b;font-size:.72rem}
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px}.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:22px;min-height:210px;background:#dbeafe}.gallery img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block;transition:transform .45s}.gallery figure:hover img{transform:scale(1.06)}.gallery figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 13px;color:white;font-weight:800;border-radius:12px;background:linear-gradient(transparent,rgba(15,23,42,.85))}
+    .interactive-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dark-panel{background:#101d43;color:white;border-radius:22px;padding:25px;box-shadow:var(--shadow)}.dark-panel p{color:#cbd5e1}.control-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.control-row input[type=range]{width:100%;accent-color:#22d3ee}.range-value{font-size:2rem;font-weight:900;color:#67e8f9}.small-btn{border:0;border-radius:12px;padding:11px 15px;background:#cffafe;color:#164e63;font-weight:900;cursor:pointer}.small-btn:hover{filter:brightness(.96)}.timer-display{font-size:3rem;letter-spacing:2px;font-weight:900;color:#67e8f9;font-variant-numeric:tabular-nums;margin:10px 0}.timer-track{height:9px;background:#334155;border-radius:99px;overflow:hidden}.timer-fill{height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a7f3d0);transition:width .3s}.anatomy-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.anatomy-buttons button{border:1px solid #cbd5e1;background:white;color:#1e3a8a;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}.anatomy-buttons button.active{background:#1d4ed8;color:white;border-color:#1d4ed8}.reveal-box{background:#eff6ff;border-radius:16px;padding:17px;color:#1e3a8a;min-height:92px}.chart-wrap{background:white;border:1px solid var(--line);border-radius:20px;padding:18px}.chart-wrap svg{width:100%;height:auto;display:block}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2563eb;margin-right:6px}.gallery-section{padding-top:15px}.mini-label{font-size:.78rem;text-transform:uppercase;letter-spacing:1.4px;color:#67e8f9;font-weight:900}
+    @media(max-width:800px){.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:1/-1}.interactive-grid{grid-template-columns:1fr}.hero-photo{height:280px}}
+    @media(max-width:480px){.gallery{grid-template-columns:1fr}.gallery figure:first-child{grid-column:auto}.photo-tag{left:-5px}.photo-stat{right:-4px}}
+
+    @media(max-width:800px) {
+      .hero-inner,.intro-grid,.split { grid-template-columns:1fr; }
+      .hero-inner { padding-top:62px; }
+      .hero-art { min-height:260px; }
+      .cards { grid-template-columns:1fr; }
+      .wide-card { grid-column:auto; }
+      .team,.facts { grid-template-columns:repeat(2,1fr); }
+      .steps { grid-template-columns:1fr; }
+      .nav-links { display:none; position:absolute; top:66px; left:0; right:0; background:white; padding:18px 22px; border-bottom:1px solid var(--line); flex-direction:column; }
+      .nav-links.open { display:flex; }
+      .menu-btn { display:block; }
+    }
+    @media(max-width:480px) { .team,.facts,.bpm { grid-template-columns:1fr; } h1 { letter-spacing:-1.5px; } .container { padding-top:55px;padding-bottom:55px; } }
+
+    /* WOW LAB additions */
+    .wow-section { background: radial-gradient(circle at 90% 5%,rgba(6,182,212,.12),transparent 28%), #07152f; color:#eef7ff; border-radius:30px; margin:30px auto; padding:clamp(24px,5vw,54px); overflow:hidden; }
+    .wow-section .section-head p,.wow-section .muted { color:#b8c9e6; }
+    .wow-section .kicker { color:#67e8f9; }
+    .wow-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .wow-panel { background:rgba(255,255,255,.07); border:1px solid rgba(148,202,255,.2); border-radius:22px; padding:22px; box-shadow:0 18px 45px rgba(0,0,0,.16); }
+    .wow-panel h3 { margin:0 0 10px; color:#fff; }
+    .anatomy-stage { min-height:310px; display:grid; place-items:center; position:relative; background:radial-gradient(ellipse,rgba(34,211,238,.16),transparent 65%); }
+    .body-figure { width:180px; height:270px; position:relative; filter:drop-shadow(0 0 18px rgba(34,211,238,.25)); }
+    .body-head { position:absolute; width:48px;height:54px;border:2px solid #67e8f9;border-radius:48% 48% 45% 45%;left:66px;top:2px;background:rgba(103,232,249,.12); }
+    .body-neck { position:absolute; width:24px;height:22px;left:78px;top:52px;background:rgba(103,232,249,.18);border-left:2px solid #67e8f9;border-right:2px solid #67e8f9; }
+    .body-torso { position:absolute;left:42px;top:70px;width:96px;height:112px;border:2px solid #67e8f9;border-radius:35px 35px 22px 22px;background:linear-gradient(160deg,rgba(34,211,238,.2),rgba(37,99,235,.08)); }
+    .body-arm { position:absolute;top:78px;width:25px;height:116px;border:2px solid #67e8f9;border-radius:20px;background:rgba(34,211,238,.1); }
+    .body-arm.left {left:16px;transform:rotate(12deg)} .body-arm.right {right:16px;transform:rotate(-12deg)}
+    .body-leg { position:absolute;top:174px;width:35px;height:92px;border:2px solid #67e8f9;border-radius:16px 16px 12px 12px;background:rgba(37,99,235,.12); }
+    .body-leg.left {left:52px;transform:rotate(3deg)} .body-leg.right {right:52px;transform:rotate(-3deg)}
+    .hotspot { position:absolute; border:0; width:35px;height:35px;border-radius:50%;background:#0891b2;color:white;font-size:1.1rem;cursor:pointer;box-shadow:0 0 0 7px rgba(34,211,238,.12),0 0 22px rgba(34,211,238,.5);transition:.2s; }
+    .hotspot:hover,.hotspot:focus { transform:scale(1.16);outline:2px solid white; }
+    .hotspot.heart {left:83px;top:103px}.hotspot.lungs {left:108px;top:117px}.hotspot.muscles {left:75px;top:195px}
+    .wow-info {min-height:92px;background:rgba(8,145,178,.14);border:1px solid rgba(103,232,249,.24);padding:16px;border-radius:15px;color:#dffaff}
+    .challenge-list {display:grid;gap:10px;margin:16px 0}
+    .challenge-step {display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(148,202,255,.15)}
+    .challenge-step.done {border-color:#34d399;background:rgba(16,185,129,.12)}
+    .step-num {width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#164e8a;color:#bff7ff;font-weight:900;flex:none}
+    .step-copy {flex:1}.step-copy small{display:block;color:#a9bddb}
+    .step-check {border:1px solid #67e8f9;background:transparent;color:#dffaff;border-radius:9px;padding:7px 10px;cursor:pointer;font-weight:800}
+    .challenge-progress {height:9px;background:#203657;border-radius:99px;overflow:hidden;margin:12px 0}
+    .challenge-progress span {display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#34d399);transition:width .3s}
+    .challenge-controls {display:flex;gap:10px;flex-wrap:wrap}
+    .wow-btn {border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(100deg,#0891b2,#2563eb);color:white;font-weight:850;cursor:pointer}
+    .wow-btn.secondary {background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+    .visualizer {height:145px;display:flex;align-items:center;justify-content:center;gap:6px;padding:15px;border-radius:16px;background:#061127;overflow:hidden}
+    .visualizer span {width:7px;height:var(--h);border-radius:99px;background:linear-gradient(180deg,#a5f3fc,#0891b2);box-shadow:0 0 12px rgba(34,211,238,.5);animation:equalize var(--d) ease-in-out infinite alternate;animation-delay:var(--delay)}
+    @keyframes equalize {from{transform:scaleY(.35);opacity:.6}to{transform:scaleY(1);opacity:1}}
+    .lab-tabs {display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+    .lab-tab {border:1px solid rgba(103,232,249,.3);background:transparent;color:#dffaff;padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:750}
+    .lab-tab.active {background:#0e7490;color:white;border-color:#67e8f9}
+    .lab-chart {width:100%;height:auto;background:rgba(2,10,28,.55);border-radius:16px;padding:8px}
+    .lab-caption {color:#b8c9e6;font-size:.9rem;margin-top:10px}
+    .wow-footnote {font-size:.82rem;color:#9fb4d4;margin-top:14px}
+    @media(max-width:760px){.wow-grid{grid-template-columns:1fr}.wow-section{border-radius:22px;margin:18px 12px}.anatomy-stage{min-height:285px}}
+
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#kryefaqja"><span class="brand-mark">✦</span> EDUKIM FIZIK</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Hap menunë">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#rreth">Rreth temës</a><a href="#perfitimet">Përfitimet</a><a href="#ushqimi">Ushqimi</a>
+        <a href="#muzika">Muzika</a><a href="#motivimi">Motivimi</a><a href="#hidratimi">Hidratimi</a><a href="#galeria">Galeria</a><a href="#interaktive">Provoje</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="kryefaqja">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">✦ PROJEKT NË EDUKIM FIZIK</span>
+        <h1>Ushtrimet <span style="color:#a5f3fc">aerobike</span></h1>
+        <p>Lëviz, merr frymë, gjej ritmin dhe kujdesu për trupin. Një udhëzues i përbashkët mbi përfitimet shëndetësore, ushqimin, hidratimin, muzikën dhe motivimin gjatë aktivitetit aerobik.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#rreth">Eksploro temën ↓</a>
+          <a class="btn btn-outline" href="#grupi">Njih grupin</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"><div class="pulse">♥</div><span class="float one">+ Energji</span><span class="float two">♪ Ritëm & lëvizje</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container" id="rreth">
+      <div class="section-head"><span class="kicker">01 / Hyrje</span><h2>Çfarë janë ushtrimet aerobike?</h2><p>Ushtrimet aerobike janë aktivitete fizike ritmike dhe të vazhdueshme, ku trupi përdor oksigjenin për të prodhuar energjinë e nevojshme për lëvizje. Ato aktivizojnë zemrën, mushkëritë dhe grupet e mëdha muskulore.</p></div>
+      <div class="intro-grid">
+        <div class="panel">
+          <h3>Lëvizje që mund të bëhen pjesë e përditshmërisë</h3>
+          <p class="muted">Ecja e shpejtë, vrapimi i lehtë, çiklizmi, noti, kërcimi dhe aerobia në grup janë shembuj të zakonshëm të aktivitetit aerobik.</p>
+          <div class="pill-row"><span class="pill">🚶 Ecja</span><span class="pill">🏃 Vrapimi</span><span class="pill">🚴 Çiklizmi</span><span class="pill">🏊 Noti</span><span class="pill">💃 Vallëzimi</span></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><strong>♥</strong><span>Mbështesin shëndetin e zemrës</span></div>
+          <div class="stat"><strong>↗</strong><span>Zhvillojnë qëndrueshmërinë</span></div>
+          <div class="stat"><strong>♪</strong><span>Mund të bëhen më argëtuese me muzikë</span></div>
+          <div class="stat"><strong>☀</strong><span>Ndihmojnë mirëqenien e përgjithshme</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="perfitimet">
+      <div class="section-head"><span class="kicker">02 / Nëntema 1 · Era Hysaj</span><h2>Përfitimet shëndetësore të ushtrimeve aerobike</h2><p>Aktiviteti aerobik i rregullt sjell përshtatje pozitive në disa sisteme të organizmit. Përfitimet varen nga rregullsia, intensiteti, kohëzgjatja dhe gjendja individuale.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">❤️</div><h3>Sistemi kardiovaskular</h3><p>Gjatë aktivitetit zemra pompon më shumë gjak për të furnizuar muskujt me oksigjen. Me stërvitje të rregullt:</p><ul><li>Zemra punon më me efikasitet dhe mund të rritet vëllimi i gjakut që pompon në çdo rrahje.</li><li>Përmirësohet qarkullimi dhe funksioni i enëve të gjakut.</li><li>Mund të ndihmohet kontrolli i presionit arterial dhe përmirësimi i profilit të yndyrave në gjak.</li></ul></article>
+        <article class="card"><div class="icon">🫁</div><h3>Sistemi i frymëmarrjes</h3><p>Gjatë ushtrimeve rritet nevoja për oksigjen dhe largimi i dioksidit të karbonit.</p><ul><li>Frymëmarrja bëhet më e thellë dhe më e shpejtë gjatë sforcimit.</li><li>Muskujt e frymëmarrjes zhvillojnë qëndrueshmëri.</li><li>Përmirësohet aftësia e trupit për të përdorur oksigjenin gjatë aktivitetit (kapaciteti aerobik).</li></ul></article>
+        <article class="card"><div class="icon">💪</div><h3>Sistemi skeletor-muskular</h3><p>Lëvizjet e përsëritura dhe të kontrolluara ndikojnë te muskujt, kockat dhe nyjet.</p><ul><li>Rritet qëndrueshmëria muskulore.</li><li>Aktivitetet me ngarkesë, si ecja dhe vrapimi, ndihmojnë në ruajtjen e shëndetit të kockave.</li><li>Përmirësohen koordinimi, postura dhe stabiliteti i trupit.</li></ul></article>
+        <article class="card"><div class="icon">⚡</div><h3>Sistemi endokrin</h3><p>Ushtrimet ndikojnë në hormonet dhe proceset që rregullojnë energjinë e organizmit.</p><ul><li>Aktiviteti fizik mund të përmirësojë ndjeshmërinë ndaj insulinës dhe përdorimin e glukozës.</li><li>Gjatë sforcimit ndryshojnë përkohësisht nivelet e adrenalinës dhe kortizolit.</li><li>Aktiviteti mund të përmirësojë humorin dhe të ndihmojë menaxhimin e stresit.</li></ul></article>
+        <article class="card wide-card"><div class="icon">🧠</div><h3>Koordinimi neuromuskular</h3><p>Aerobia kërkon bashkëpunimin e trurit me muskujt. Ndjekja e hapave dhe ndryshimi i drejtimit mund të përmirësojnë koordinimin, ekuilibrin, reagimin dhe ndjesinë e pozicionit të trupit në hapësirë (propriocepcionin). Me praktikë, lëvizjet bëhen më të rrjedhshme dhe më të kontrolluara.</p></article>
+      </div>
+      <div class="note"><strong>Mbaj mend:</strong> Përfitimet shfaqen gradualisht. Rëndësi ka aktiviteti i përshtatur me aftësitë e secilit, jo krahasimi me të tjerët.</div>
+    </section>
+
+    <section class="container" id="ushqimi">
+      <div class="section-head"><span class="kicker">03 / Nëntema 2 · Olta & Sindi</span><h2>Ushqimi dhe hidratimi para dhe pas ushtrimeve</h2><p>Ushqimi i larmishëm dhe pirja e ujit ndihmojnë trupin të ketë energji, të përballojë aktivitetin dhe të rikuperohet pas tij.</p></div>
+      <div class="split">
+        <article class="card soft-blue">
+          <div class="icon">🍌</div><h3>Para ushtrimeve · Olta</h3>
+          <p>Synimi është të fillojmë aktivitetin të ushqyer dhe të hidratuar, pa ndier rëndesë në stomak.</p>
+          <ul><li>Zgjidh ushqime të lehta si fruta, bukë, drithëra ose kos.</li><li>Një vakt më i plotë mund të konsumohet rreth 1–3 orë përpara, sipas sasisë dhe mënyrës si ndihet trupi.</li><li>Pi ujë gjatë orëve para aktivitetit.</li><li>Shmang vaktet shumë të rënda ose shumë të yndyrshme menjëherë para ushtrimeve.</li></ul>
+          <div class="note">Shembull i thjeshtë: kos me fruta ose një fetë bukë me një ushqim që të pëlqen.</div>
+        </article>
+        <article class="card soft-mint">
+          <div class="icon">🥛</div><h3>Pas ushtrimeve · Sindi</h3>
+          <p>Pas aktivitetit, trupi ka nevojë të zëvendësojë lëngjet dhe energjinë e përdorur.</p>
+          <ul><li>Karbohidratet ndihmojnë në plotësimin e rezervave të energjisë.</li><li>Proteinat mbështesin riparimin dhe mirëmbajtjen e muskujve.</li><li>Përfshi perime dhe fruta si pjesë të një vakti të larmishëm.</li><li>Pi ujë gradualisht dhe vazhdo hidratimin gjatë ditës.</li></ul>
+          <div class="note">Shembuj: oriz me pulë dhe perime, vezë me bukë integrale, ose kos me fruta dhe tërshërë.</div>
+        </article>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h3>Grupet ushqimore që ndihmojnë rikuperimin</h3>
+        <div class="pill-row"><span class="pill">🌾 Karbohidrate: oriz, bukë, tërshërë</span><span class="pill">🥚 Proteina: vezë, kos, peshk, pulë</span><span class="pill">🥦 Perime: spinaq, karota, brokoli</span><span class="pill">🍊 Fruta: banane, portokall, mollë</span></div>
+        <p class="muted" style="margin-bottom:0;margin-top:14px">Nuk ka nevojë për ushqime të veçanta apo suplemente për një aktivitet të zakonshëm aerobik. Zakonisht mjafton një ushqyerje e ekuilibruar.</p>
+      </div>
+    </section>
+
+    <section class="container" id="muzika">
+      <div class="section-head"><span class="kicker">04 / Nëntema 3 · Altea</span><h2>Muzika: performanca dhe ritmi</h2><p>Muzika mund ta bëjë aktivitetin më të këndshëm dhe të ndihmojë në ruajtjen e ritmit të lëvizjeve.</p></div>
+      <div class="intro-grid">
+        <div class="panel">
+          <h3>Si ndikon muzika?</h3>
+          <ul class="muted">
+            <li>Ndihmon në sinkronizimin e hapave dhe lëvizjeve me ritmin.</li>
+            <li>Mund ta largojë vëmendjen nga ndjesia e lodhjes dhe ta bëjë ushtrimin më argëtues.</li>
+            <li>Mund të rrisë motivimin dhe të krijojë atmosferë pozitive.</li>
+            <li>Një ritëm i përshtatshëm ndihmon në mbajtjen e një cadence më të qëndrueshme.</li>
+          </ul>
+        </div>
+        <div class="panel soft-blue">
+          <h3>Ritmi sipas aktivitetit</h3>
+          <p class="muted">BPM do të thotë “rrahje në minutë”. Zgjedhja e muzikës duhet të përshtatet me aktivitetin dhe preferencat personale.</p>
+          <div class="bpm">
+            <div class="bpm-box"><strong>60–90</strong><span class="muted">BPM · nxehje dhe shtrirje të lehta</span></div>
+            <div class="bpm-box"><strong>120–170</strong><span class="muted">BPM · kardio dhe lëvizje më ritmike</span></div>
+          </div>
+          <p class="muted" style="font-size:.85rem;margin-bottom:0">Këto janë intervale orientuese, jo rregulla fikse. Gjatë ecjes ose vrapimit jashtë, mbaje volumin aq të ulët sa të dëgjosh mjedisin.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="motivimi">
+      <div class="section-head"><span class="kicker">05 / Nëntema 3 · Luziana</span><h2>Motivimi dhe qëndrueshmëria</h2><p>Motivimi na ndihmon të fillojmë, ndërsa qëndrueshmëria zhvillohet me praktikë të rregullt dhe hapa të vegjël.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">🎯</div><h3>Çfarë na motivon?</h3><ul><li>Vendosja e objektivave të arritshëm.</li><li>Dëshira për më shumë energji dhe mirëqenie.</li><li>Muzika dhe aktivitetet që na pëlqejnë.</li><li>Ushtrimet me shoqërinë ose në grup.</li><li>Vërejtja e përparimit personal.</li></ul></article>
+        <article class="card"><div class="icon">🏃</div><h3>Çfarë është qëndrueshmëria?</h3><p>Aftësia e organizmit për të vazhduar një aktivitet fizik për një periudhë kohe pa u lodhur tepër shpejt.</p><ul><li><strong>Qëndrueshmëria aerobike:</strong> aftësia për aktivitet të vazhdueshëm me përdorimin e oksigjenit.</li><li><strong>Qëndrueshmëria muskulore:</strong> aftësia e muskujve për të përsëritur lëvizjet.</li></ul></article>
+      </div>
+      <div class="section-head" style="margin:34px 0 18px"><h3 style="font-size:1.35rem">Si ta zhvillojmë gradualisht?</h3></div>
+      <div class="steps">
+        <div class="step"><strong>Fillo lehtë</strong><p class="muted">Zgjidh një aktivitet të përshtatshëm dhe mos e nis me sforcim të madh.</p></div>
+        <div class="step"><strong>Krijo rutinë</strong><p class="muted">Përsërite aktivitetin në mënyrë të rregullt dhe cakto synime realiste.</p></div>
+        <div class="step"><strong>Rrit gradualisht</strong><p class="muted">Shto kohëzgjatjen ose intensitetin pak nga pak, duke i dhënë trupit kohë të përshtatet.</p></div>
+      </div>
+      <div class="note">Pushimi është pjesë e stërvitjes. Nëse ndien dhimbje, marramendje ose vështirësi të pazakontë në frymëmarrje, ndalo aktivitetin dhe kërko ndihmë nga një i rritur ose profesionist shëndetësor.</div>
+    </section>
+
+    <section class="container" id="hidratimi">
+      <div class="section-head"><span class="kicker">06 / Flavia</span><h2>Hidratimi dhe këshilla praktike</h2><p>Uji ndihmon në rregullimin e temperaturës së trupit, transportin e lëndëve ushqyese dhe funksionimin normal të muskujve.</p></div>
+      <div class="split">
+        <article class="card">
+          <div class="icon">💧</div><h3>Rregullat bazë të hidratimit</h3>
+          <ol class="muted"><li>Pi ujë rregullisht gjatë gjithë ditës.</li><li>Pi ujë para, gjatë dhe pas aktivitetit fizik.</li><li>Në ditë të nxehta ose gjatë aktivitetit të gjatë, kushto më shumë vëmendje lëngjeve.</li><li>Pi me gllënjka të rregullta; mos u përpiq të pish shumë ujë menjëherë.</li><li>Frutat dhe perimet me përmbajtje të lartë uji, si shalqiri, kastraveci dhe portokalli, kontribuojnë gjithashtu në hidratim.</li></ol>
+        </article>
+        <article class="card">
+          <div class="icon">👟</div><h3>Këshilla për ushtrimet aerobike</h3>
+          <ol class="muted"><li>Fillo me 5–10 minuta nxehje të lehtë.</li><li>Zgjidh aktivitet që të pëlqen.</li><li>Mbaj ritëm të përshtatshëm për aftësitë e tua.</li><li>Vish rroba dhe këpucë të rehatshme.</li><li>Merr frymë në mënyrë të natyrshme dhe të rregullt.</li><li>Bëj pushim kur ke nevojë.</li><li>Përfundo me disa minuta lëvizje të ngadaltë për qetësim.</li></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-head"><span class="kicker">07 / A e dije?</span><h2>Fakte interesante</h2></div>
+      <div class="facts">
+        <div class="fact"><div style="font-size:1.8rem">❤️</div><strong>Zemra në aktivitet</strong><p>Gjatë ushtrimeve, zemra rreh më shpejt për të dërguar më shumë gjak dhe oksigjen te muskujt.</p></div>
+        <div class="fact"><div style="font-size:1.8rem">🌡️</div><strong>Ftohja e trupit</strong><p>Djersitja ndihmon trupin të çlirojë nxehtësinë dhe të rregullojë temperaturën.</p></div>
+        <div class="fact"><div style="font-size:1.8rem">💃</div><strong>Edhe vallëzimi është kardio</strong><p>Vallëzimi ritmik mund të jetë aktivitet aerobik, nëse rrit frymëmarrjen dhe ritmin e zemrës.</p></div>
+      </div>
+    </section>
+
+
+    <section class="container gallery-section" id="galeria">
+      <div class="section-head"><span class="kicker">07 / Në lëvizje</span><h2>Aerobia në pamje</h2><p>Aktiviteti aerobik mund të bëhet në grup, në natyrë ose në shtëpi. Zgjidh mënyrën që të pëlqen dhe përshtate me mundësitë e tua.</p></div>
+      <div class="gallery">
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=80" alt="Ushtrime fizike në grup"><figcaption>Energjia e grupit</figcaption></figure>
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80" alt="Vrapim në natyrë"><figcaption>Lëvizje në natyrë</figcaption></figure>
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Ushtrime dhe mirëqenie"><figcaption>Ritëm dhe mirëqenie</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="container" id="interaktive">
+      <div class="section-head"><span class="kicker">08 / Provoje vetë</span><h2>Eksploro dhe ndërvepro</h2><p>Ndrysho ritmin, zbulo si ndikon aktiviteti në trup dhe provo një mini-kronometër për një pushim të shkurtër aktiv.</p></div>
+      <div class="interactive-grid">
+        <div class="dark-panel">
+          <span class="mini-label">🎵 Zgjedh ritmin</span><h3>Sa i shpejtë është ritmi i muzikës?</h3><p>Zhvendos rrëshqitësin për të parë një shembull të ritmit muzikor.</p>
+          <div class="range-value"><span id="bpmValue">120</span> <small style="font-size:1rem">BPM</small></div>
+          <div class="control-row"><input id="bpmSlider" type="range" min="60" max="170" value="120" aria-label="Zgjidh BPM"></div>
+          <p id="bpmDescription" aria-live="polite">Ritëm mesatar për lëvizje ritmike.</p>
+          <div class="chart-wrap" style="background:#172554;border-color:#334155"><svg viewBox="0 0 320 80" role="img" aria-label="Valë ritmike muzikore"><path id="wavePath" d="M0 40 L20 40 L30 15 L40 65 L50 40 L80 40 L90 15 L100 65 L110 40 L140 40 L150 15 L160 65 L170 40 L200 40 L210 15 L220 65 L230 40 L260 40 L270 15 L280 65 L290 40 L320 40" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="dark-panel">
+          <span class="mini-label">⏱ Mini-kronometër</span><h3>Një minutë për t'u çlodhur</h3><p>Përdore si kujtesë për një pushim të shkurtër, frymëmarrje të qetë ose lëvizje të lehta.</p>
+          <div class="timer-display" id="timerDisplay">01:00</div><div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+          <div class="control-row"><button class="small-btn" id="timerStart">Fillo</button><button class="small-btn" id="timerReset">Rifillo</button></div>
+          <p id="timerMessage" aria-live="polite">Gati? Shtyp “Fillo” kur të duash.</p>
+        </div>
+        <div class="panel">
+          <span class="kicker">🫀 Mëso për trupin</span><h3>Ku ndihen përfitimet?</h3><p class="muted">Kliko një pjesë të trupit për të zbuluar rolin e saj gjatë aktivitetit aerobik.</p>
+          <div class="anatomy-buttons"><button class="active" data-part="heart">Zemra</button><button data-part="lungs">Mushkëritë</button><button data-part="muscles">Muskujt</button><button data-part="brain">Truri</button></div>
+          <div class="reveal-box" id="anatomyReveal" aria-live="polite"><strong>Zemra:</strong> pompon gjakun që transporton oksigjenin dhe lëndët ushqyese te muskujt që punojnë.</div>
+        </div>
+        <div class="panel">
+          <span class="kicker">📈 Grafik shpjegues</span><h3>Si ndryshon intensiteti gjatë një seance?</h3><p class="muted">Shembull ilustrues i një seance: nxehje, aktivitet kryesor dhe qetësim. Nuk paraqet matje reale të pulsit.</p>
+          <div class="chart-wrap"><svg viewBox="0 0 360 190" role="img" aria-label="Grafik ilustrues i intensitetit gjatë seancës"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".4"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs><path d="M35 18 V150 H345" fill="none" stroke="#cbd5e1" stroke-width="2"/><path d="M35 118 C70 112 80 85 120 68 S185 38 225 48 S285 88 345 125 L345 150 L35 150Z" fill="url(#areaFill)"/><path d="M35 118 C70 112 80 85 120 68 S185 38 225 48 S285 88 345 125" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><g fill="#64748b" font-size="10"><text x="35" y="169">Nxehje</text><text x="150" y="169">Aktiviteti kryesor</text><text x="300" y="169">Qetësim</text><text x="5" y="25">Më i lartë</text><text x="5" y="145">Më i ulët</text></g></svg><div class="chart-legend"><span><i class="legend-dot"></i>Intensiteti i aktivitetit</span></div></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="container wow-section" id="wow-lab">
+      <div class="section-head">
+        <div class="kicker">AEROBIC EXPERIENCE · INTERACTIVE LAB</div>
+        <h2>Eksploro. Lëviz. Kupto trupin.</h2>
+        <p>Një laborator i vogël interaktiv ku mund të zbulosh si reagon trupi dhe të provosh një mini-sfidë të sigurt.</p>
+      </div>
+
+      <div class="wow-grid">
+        <article class="wow-panel">
+          <h3>01 / Trupi në aktivitet</h3>
+          <p class="muted">Zgjidh një pikë në figurë për të zbuluar rolin e saj gjatë ushtrimeve aerobike.</p>
+          <div class="anatomy-stage" aria-label="Ilustrim skematik interaktiv i trupit">
+            <div class="body-figure" aria-hidden="true">
+              <div class="body-head"></div><div class="body-neck"></div><div class="body-torso"></div>
+              <div class="body-arm left"></div><div class="body-arm right"></div>
+              <div class="body-leg left"></div><div class="body-leg right"></div>
+            </div>
+            <button class="hotspot heart" data-organ="heart" aria-label="Zemra">♥</button>
+            <button class="hotspot lungs" data-organ="lungs" aria-label="Mushkëritë">✳</button>
+            <button class="hotspot muscles" data-organ="muscles" aria-label="Muskujt">✦</button>
+          </div>
+          <div class="wow-info" id="organInfo" aria-live="polite"><strong>Zemra:</strong> gjatë aktivitetit aerobik, zemra pompon më shumë gjak për të çuar oksigjen te muskujt.</div>
+        </article>
+
+        <article class="wow-panel">
+          <h3>02 / Mini-sfida aerobike</h3>
+          <p class="muted">Shëno çdo aktivitet pasi ta kesh kryer. Mund ta përshtatësh sipas mundësive të tua.</p>
+          <div class="challenge-list" id="challengeList">
+            <div class="challenge-step"><span class="step-num">1</span><span class="step-copy"><strong>Ecje në vend</strong><small>30 sekonda · ritëm i lehtë</small></span><button class="step-check" type="button">U krye</button></div>
+            <div class="challenge-step"><span class="step-num">2</span><span class="step-copy"><strong>Hapa anësorë</strong><small>30 sekonda · lëvizje të kontrolluara</small></span><button class="step-check" type="button">U krye</button></div>
+            <div class="challenge-step"><span class="step-num">3</span><span class="step-copy"><strong>Ngritje të lehta të gjunjëve</strong><small>30 sekonda · sipas ritmit tënd</small></span><button class="step-check" type="button">U krye</button></div>
+            <div class="challenge-step"><span class="step-num">4</span><span class="step-copy"><strong>Qetësim dhe frymëmarrje</strong><small>30 sekonda · rikthehu gradualisht në qetësi</small></span><button class="step-check" type="button">U krye</button></div>
+          </div>
+          <div class="challenge-progress"><span id="challengeBar"></span></div>
+          <p id="challengeStatus" class="muted" aria-live="polite">0 nga 4 hapa të përfunduar.</p>
+          <div class="challenge-controls"><button class="wow-btn secondary" id="challengeReset" type="button">Rifillo sfidën</button></div>
+          <p class="wow-footnote">Bëje vetëm në një hapësirë të sigurt dhe ndalo nëse nuk ndihesh mirë. Aktiviteti duhet të jetë i përshtatshëm për ty.</p>
+        </article>
+
+        <article class="wow-panel">
+          <h3>03 / Music visualizer</h3>
+          <p class="muted">Shiko si ndryshon pamja e valëve kur ndryshon ritmin BPM te kontrolli i muzikës më sipër.</p>
+          <div class="visualizer" id="musicVisualizer" aria-label="Animacion dekorativ i valëve muzikore"></div>
+          <div class="pill-row"><span class="pill">Ritëm i ulët</span><span class="pill">Ritëm mesatar</span><span class="pill">Ritëm energjik</span></div>
+          <p class="wow-footnote">Animacioni është vizual dhe nuk luan muzikë. BPM tregon numrin e rrahjeve në minutë.</p>
+        </article>
+
+        <article class="wow-panel">
+          <h3>04 / Aerobic Lab · Intensiteti</h3>
+          <p class="muted">Zgjidh fazën e seancës për të parë një shembull ilustrues të nivelit të intensitetit.</p>
+          <div class="lab-tabs" role="group" aria-label="Fazat e seancës">
+            <button class="lab-tab active" data-phase="warm" type="button">Nxehje</button>
+            <button class="lab-tab" data-phase="main" type="button">Aktiviteti kryesor</button>
+            <button class="lab-tab" data-phase="cool" type="button">Qetësim</button>
+          </div>
+          <svg class="lab-chart" viewBox="0 0 360 190" role="img" aria-label="Grafik ilustrues i intensitetit">
+            <defs><linearGradient id="labGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+            <path d="M28 15V155H345" stroke="#55708f" fill="none" stroke-width="2"/>
+            <path id="labArea" d="M28 130 Q75 120 120 95 L120 155H28Z" fill="url(#labGradient)"/>
+            <path id="labLine" d="M28 130 Q75 120 120 95" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#a9bddb" font-size="10"><text x="28" y="174">Fillimi</text><text x="148" y="174">Seanca</text><text x="295" y="174">Fundi</text><text x="5" y="22">Lartë</text><text x="5" y="151">Ulët</text></g>
+          </svg>
+          <p class="lab-caption" id="labCaption" aria-live="polite">Nxehja: intensiteti rritet gradualisht për ta përgatitur trupin.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="grupi">
+      <div class="section-head"><span class="kicker">09 / Projekti ynë</span><h2>Punuar me bashkëpunim</h2><p>Secila anëtare ka kontribuar me një pjesë të temës, për të krijuar një pasqyrë të plotë mbi ushtrimet aerobike.</p></div>
+      <div class="team">
+        <div class="member"><strong>Era Hysaj</strong><span>Përfitimet shëndetësore</span></div>
+        <div class="member"><strong>Olta</strong><span>Ushqimi dhe hidratimi para ushtrimeve</span></div>
+        <div class="member"><strong>Sindi</strong><span>Ushqimi dhe hidratimi pas ushtrimeve</span></div>
+        <div class="member"><strong>Altea</strong><span>Ndikimi i muzikës në performancë</span></div>
+        <div class="member"><strong>Luziana</strong><span>Motivimi dhe qëndrueshmëria</span></div>
+        <div class="member"><strong>Flavia</strong><span>Hidratimi, këshilla dhe fakte</span></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="quiz">
+        <span class="kicker" style="color:#a5f3fc">Mini-kuiz</span>
+        <h2 style="margin-top:8px">Sa mban mend?</h2>
+        <p>Testo njohuritë e tua me një pyetje të shkurtër.</p>
+        <strong id="quiz-question">Cili është një shembull i ushtrimit aerobik?</strong>
+        <div class="quiz-options" id="quiz-options">
+          <button data-correct="false">Ngritja e një objekti vetëm një herë</button>
+          <button data-correct="true">Ecja e shpejtë</button>
+          <button data-correct="false">Qëndrimi ulur</button>
+        </div>
+        <div id="quiz-result" aria-live="polite"></div>
+        <button class="btn btn-light" id="nextQuestion" style="margin-top:8px">Pyetja tjetër →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Ushtrimet Aerobike · Edukim Fizik</strong>
+    <p>Një trup aktiv, një mendje më e kthjellët dhe zakone të shëndetshme për çdo ditë.</p>
+    <small>Projekt edukativ në grup · Përgatitur nga Era, Olta, Sindi, Altea, Luziana dhe Flavia</small>
+  </footer>
+  <a class="top" href="#kryefaqja" aria-label="Kthehu në krye">↑</a>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const questions = [
+      { q: "Cili është një shembull i ushtrimit aerobik?", a: ["Ngritja e një objekti vetëm një herë", "Ecja e shpejtë", "Qëndrimi ulur"], correct: 1, explain: "Saktë! Ecja e shpejtë është aktivitet aerobik." },
+      { q: "Cili ushqyes ndihmon në riparimin dhe mirëmbajtjen e muskujve?", a: ["Proteinat", "Vetëm sheqeri", "Kripa"], correct: 0, explain: "Saktë! Proteinat ndihmojnë në riparimin dhe mirëmbajtjen e muskujve." },
+      { q: "Pse është i rëndësishëm uji gjatë aktivitetit fizik?", a: ["Për të ndaluar frymëmarrjen", "Për të ndihmuar rregullimin e temperaturës", "Për të zëvendësuar gjumin"], correct: 1, explain: "Saktë! Uji ndihmon trupin të rregullojë temperaturën dhe të ruajë funksionimin normal." },
+      { q: "Çfarë duhet të bëjmë përpara ushtrimeve?", a: ["Të fillojmë menjëherë me sforcim maksimal", "Të bëjmë nxehje", "Të mos pimë ujë"], correct: 1, explain: "Saktë! Nxehja e përgatit trupin gradualisht për aktivitetin." }
+    ];
+    let questionIndex = 0;
+    const questionEl = document.getElementById('quiz-question');
+    const optionsEl = document.getElementById('quiz-options');
+    const resultEl = document.getElementById('quiz-result');
+    function showQuestion() {
+      const item = questions[questionIndex];
+      questionEl.textContent = item.q;
+      resultEl.textContent = "";
+      optionsEl.innerHTML = "";
+      item.a.forEach((answer, index) => {
+        const button = document.createElement('button');
+        button.textContent = answer;
+        button.addEventListener('click', () => {
+          resultEl.textContent = index === item.correct ? item.explain : "Jo tamam. Provo përsëri!";
+          resultEl.style.color = index === item.correct ? "#a7f3d0" : "#fde68a";
+        });
+        optionsEl.appendChild(button);
+      });
+    }
+    document.getElementById('nextQuestion').addEventListener('click', () => {
+      questionIndex = (questionIndex + 1) % questions.length;
+      showQuestion();
+    });
+    showQuestion();
+
+    const bpmSlider = document.getElementById('bpmSlider');
+    const bpmValue = document.getElementById('bpmValue');
+    const bpmDescription = document.getElementById('bpmDescription');
+    bpmSlider.addEventListener('input', () => {
+      const v = Number(bpmSlider.value); bpmValue.textContent = v;
+      bpmDescription.textContent = v < 90 ? 'Ritëm i qetë, i përshtatshëm për nxehje dhe lëvizje të buta.' : v < 130 ? 'Ritëm mesatar për lëvizje ritmike dhe të kontrolluara.' : 'Ritëm më energjik; përshtate me aftësitë dhe rehatinë tënde.';
+    });
+    const parts = {
+      heart: '<strong>Zemra:</strong> pompon gjakun që transporton oksigjenin dhe lëndët ushqyese te muskujt që punojnë.',
+      lungs: '<strong>Mushkëritë:</strong> marrin oksigjenin nga ajri dhe ndihmojnë në largimin e dioksidit të karbonit.',
+      muscles: '<strong>Muskujt:</strong> përdorin oksigjenin dhe energjinë për të kryer lëvizjet dhe për të ruajtur ritmin.',
+      brain: '<strong>Truri:</strong> koordinon lëvizjet, ekuilibrin dhe përshtatjen e trupit me ritmin e aktivitetit.'
+    };
+    document.querySelectorAll('.anatomy-buttons button').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.anatomy-buttons button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); document.getElementById('anatomyReveal').innerHTML = parts[btn.dataset.part];
+    }));
+    let remaining = 60, timerInterval = null;
+    const timerDisplay = document.getElementById('timerDisplay'), timerFill = document.getElementById('timerFill'), timerMessage = document.getElementById('timerMessage');
+    function renderTimer(){timerDisplay.textContent = `00:${String(remaining).padStart(2,'0')}`;timerFill.style.width = `${(60-remaining)/60*100}%`;}
+    document.getElementById('timerStart').addEventListener('click', () => {
+      if(timerInterval) return;
+      if(remaining===0){remaining=60;renderTimer();}
+      timerMessage.textContent='Kohëmatësi është në punë.';
+      timerInterval=setInterval(()=>{remaining--;renderTimer();if(remaining<=0){clearInterval(timerInterval);timerInterval=null;timerMessage.textContent='Minuta përfundoi! Merr frymë qetë dhe vazhdo kur të jesh gati.';}},1000);
+    });
+    document.getElementById('timerReset').addEventListener('click',()=>{clearInterval(timerInterval);timerInterval=null;remaining=60;renderTimer();timerMessage.textContent='U rivendos. Gati kur të duash!';});
+
+    // Interactive WOW Lab
+    const organInfo = document.getElementById('organInfo');
+    const organTexts = {
+      heart: '<strong>Zemra:</strong> gjatë aktivitetit aerobik, zemra pompon më shumë gjak për të çuar oksigjen te muskujt.',
+      lungs: '<strong>Mushkëritë:</strong> frymëmarrja bëhet më e shpeshtë për të marrë oksigjen dhe për të larguar dioksidin e karbonit.',
+      muscles: '<strong>Muskujt:</strong> përdorin oksigjenin dhe energjinë për të kryer lëvizjet dhe për të ruajtur qëndrueshmërinë.'
+    };
+    document.querySelectorAll('.hotspot').forEach(button => {
+      button.addEventListener('click', () => { organInfo.innerHTML = organTexts[button.dataset.organ]; });
+    });
+
+    const challengeSteps = [...document.querySelectorAll('#challengeList .challenge-step')];
+    function updateChallenge() {
+      const done = challengeSteps.filter(step => step.classList.contains('done')).length;
+      document.getElementById('challengeBar').style.width = (done / challengeSteps.length * 100) + '%';
+      document.getElementById('challengeStatus').textContent = done === 4
+        ? 'Shumë mirë! I përfundove të katër hapat e mini-sfidës.'
+        : `${done} nga 4 hapa të përfunduar.`;
+    }
+    challengeSteps.forEach(step => {
+      step.querySelector('button').addEventListener('click', () => {
+        step.classList.toggle('done');
+        step.querySelector('button').textContent = step.classList.contains('done') ? '✓ U krye' : 'U krye';
+        updateChallenge();
+      });
+    });
+    document.getElementById('challengeReset').addEventListener('click', () => {
+      challengeSteps.forEach(step => {
+        step.classList.remove('done');
+        step.querySelector('button').textContent = 'U krye';
+      });
+      updateChallenge();
+    });
+
+    const visualizer = document.getElementById('musicVisualizer');
+    if (visualizer) {
+      for (let i = 0; i < 34; i++) {
+        const bar = document.createElement('span');
+        bar.style.setProperty('--h', (22 + ((i * 17) % 90)) + 'px');
+        bar.style.setProperty('--d', (0.35 + ((i % 7) * 0.09)) + 's');
+        bar.style.setProperty('--delay', (-i * 0.07) + 's');
+        visualizer.appendChild(bar);
+      }
+    }
+
+    const labContent = {
+      warm: { line:'M28 130 Q75 120 120 95', area:'M28 130 Q75 120 120 95 L120 155H28Z', text:'Nxehja: intensiteti rritet gradualisht për ta përgatitur trupin.' },
+      main: { line:'M28 125 Q75 90 120 55 T230 48 T345 70', area:'M28 125 Q75 90 120 55 T230 48 T345 70 L345 155H28Z', text:'Aktiviteti kryesor: intensiteti është më i lartë dhe mbahet në nivel të përshtatshëm.' },
+      cool: { line:'M28 55 Q100 72 170 100 T345 135', area:'M28 55 Q100 72 170 100 T345 135 L345 155H28Z', text:'Qetësimi: intensiteti ulet gradualisht që trupi të rikthehet në gjendje qetësie.' }
+    };
+    document.querySelectorAll('.lab-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.lab-tab').forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+        const phase = labContent[tab.dataset.phase];
+        document.getElementById('labLine').setAttribute('d', phase.line);
+        document.getElementById('labArea').setAttribute('d', phase.area);
+        document.getElementById('labCaption').textContent = phase.text;
+      });
+    });
+
+  </script>
+</body>
+</html>
